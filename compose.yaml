@@ -20,6 +20,8 @@ services:
       - postgres
     env_file:
       - ./bookmark_service/.env
+    volumes:
+      - ./bookmark_service/keys:/app/keys:ro
 
   portal:
     image: ebvn/bookmark-app-portal:mono
