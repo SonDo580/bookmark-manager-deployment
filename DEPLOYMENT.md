@@ -36,6 +36,14 @@ cd <path-to-repo>
 
 # Create .env
 nano bookmark_service/.env
+nano postgres/.env
+
+# Generate key pair for authentication
+mkdir -p bookmark_service/keys
+openssl genpkey -algorithm RSA -out bookmark_service/keys/private.pem -pkeyopt rsa_keygen_bits:2048
+openssl rsa -pubout -in bookmark_service/keys/private.pem -out bookmark_service/keys/public.pem
+chmod 600 bookmark_service/keys/private.pem
+chmod 644 bookmark_service/keys/public.pem
 
 # Run
 docker compose up -d
@@ -50,6 +58,7 @@ docker compose up -d
 ## Subsequent times
 
 - Update environment variables if needed:
+  - `postgres/.env`
   - `bookmark_service/.env`
 - Push or merge to `main`. The CD pipeline do the rest.
 

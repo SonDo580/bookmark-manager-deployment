@@ -4,13 +4,24 @@ services:
     container_name: redis
     restart: always
 
+  postgres:
+    image: postgres:18-alpine
+    container_name: postgres
+    env_file:
+      - ./postgres/.env
+    volumes:
+      - pgdata:/var/lib/postgresql
+
   bookmark_service:
-    image: sondo580/bookmark-service:v0.1.0
+    image: sondo580/bookmark-service:v0.1.1
     container_name: bookmark_service
     depends_on:
       - redis
+      - postgres
     env_file:
       - ./bookmark_service/.env
+    volumes:
+      - ./bookmark_service/keys:/app/keys:ro
 
   portal:
     image: ebvn/bookmark-app-portal:mono
@@ -27,3 +38,6 @@ services:
       - "80:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  pgdata:
