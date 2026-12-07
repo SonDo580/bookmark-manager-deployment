@@ -13,7 +13,7 @@ services:
       - pgdata:/var/lib/postgresql
 
   bookmark_service:
-    image: sondo580/bookmark-service:v0.1.0
+    image: sondo580/bookmark-service:v0.1.1
     container_name: bookmark_service
     depends_on:
       - redis
